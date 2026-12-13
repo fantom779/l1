@@ -1,0 +1,973 @@
+
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Волонтерство у сучасному житті</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap');
+
+:root {
+ --bg:#071321;
+ --green:#c8f36a;
+ --cyan:#70e5df;
+ --white:#f5f7ff;
+ --muted:#bac6d9;
+ --panel:rgba(12,26,43,.88);
+}
+
+* {
+ box-sizing:border-box;
+ margin:0;
+ padding:0;
+}
+
+html, body {
+ width:100%;
+ height:100%;
+ overflow:hidden !important;
+}
+
+body {
+ font-family:'Manrope',Arial,sans-serif;
+ background:var(--bg);
+ color:var(--white);
+}
+
+.deck {
+ width:100vw;
+ height:100vh;
+ height:100dvh;
+ position:relative;
+ background:#071321;
+ isolation:isolate;
+ overflow:hidden;
+}
+
+.slide {
+ position:absolute;
+ inset:0;
+ padding:6vh 7vw 10vh;
+ display:flex;
+ flex-direction:column;
+ justify-content:center;
+ overflow-y:auto;
+ overflow-x:hidden;
+ scrollbar-width:none;
+ -ms-overflow-style:none;
+ opacity:0;
+ visibility:hidden;
+ transform:translateX(45px) scale(.98);
+ transition:opacity .65s ease,transform .65s ease,visibility .65s;
+}
+
+.slide::-webkit-scrollbar,
+html::-webkit-scrollbar,
+body::-webkit-scrollbar,
+.deck::-webkit-scrollbar {
+ display:none;
+ width:0;
+ height:0;
+}
+
+.slide.active {
+ opacity:1;
+ visibility:visible;
+ transform:translateX(0) scale(1);
+ z-index:2;
+}
+
+.slide::before {
+ content:"";
+ position:fixed;
+ inset:0;
+ z-index:-2;
+ background-image:var(--photo);
+ background-size:cover;
+ background-position:center;
+ transform:scale(1.04);
+ transition:transform 8s ease;
+ pointer-events:none;
+}
+
+.slide.active::before {
+ transform:scale(1);
+}
+
+.slide::after {
+ content:"";
+ position:fixed;
+ inset:0;
+ z-index:-1;
+ background:
+ linear-gradient(90deg,rgba(3,12,25,.96),rgba(3,12,25,.82) 58%,rgba(3,12,25,.64)),
+ linear-gradient(0deg,rgba(3,12,25,.55),transparent);
+ pointer-events:none;
+}
+
+.slide.active .reveal {
+ animation:appear .8s ease both;
+}
+
+@keyframes appear {
+ from {opacity:0;transform:translateY(25px)}
+ to {opacity:1;transform:translateY(0)}
+}
+
+@keyframes float {
+ 0%,100% {transform:translateY(0)}
+ 50% {transform:translateY(-8px)}
+}
+
+.kicker {
+ color:var(--green);
+ font-size:18px;
+ font-weight:800;
+ letter-spacing:4px;
+ text-transform:uppercase;
+ margin-bottom:20px;
+}
+
+h1 {
+ font-size:clamp(48px,6.5vw,88px);
+ line-height:1.05;
+ font-weight:800;
+ margin-bottom:25px;
+}
+
+h2 {
+ font-size:clamp(36px,4.5vw,62px);
+ font-weight:800;
+ margin-bottom:27px;
+ line-height:1.1;
+}
+
+h3 {
+ color:var(--green);
+ font-size:25px;
+ margin-bottom:12px;
+ font-weight:800;
+}
+
+p,li {
+ font-size:24px;
+ line-height:1.45;
+}
+
+p {margin:8px 0}
+
+ul {padding-left:25px}
+li {margin:9px 0}
+
+.accent {color:var(--green)}
+.cyan {color:var(--cyan)}
+.muted {color:var(--muted)}
+
+.lead {
+ font-size:30px;
+ max-width:900px;
+ line-height:1.5;
+}
+
+.hero {
+ display:grid;
+ grid-template-columns:1.05fr .95fr;
+ gap:40px;
+ align-items:center;
+}
+
+.hero-image {
+ height:52vh;
+ min-height:300px;
+ border-radius:25px;
+ background-size:cover;
+ background-position:center;
+ border:1px solid #ffffff50;
+ box-shadow:0 25px 70px #0009;
+ position:relative;
+ overflow:hidden;
+ animation:float 7s ease-in-out infinite;
+}
+
+.hero-image::after {
+ content:"";
+ position:absolute;
+ inset:0;
+ background:linear-gradient(0deg,#06132180,transparent);
+}
+
+.grid {
+ display:grid;
+ grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:18px;
+ margin-top:12px;
+}
+
+.grid.three {
+ grid-template-columns:repeat(3,minmax(0,1fr));
+}
+
+.card {
+ background:var(--panel);
+ border:1px solid #ffffff25;
+ border-radius:20px;
+ padding:22px;
+ backdrop-filter:blur(12px);
+ box-shadow:0 15px 40px #0004;
+ transition:.3s;
+}
+
+.card:hover {
+ transform:translateY(-5px);
+ border-color:var(--green);
+}
+
+.card p {
+ font-size:22px;
+ line-height:1.45;
+}
+
+.icon {
+ font-size:35px;
+ margin-bottom:12px;
+}
+
+.pills {
+ display:flex;
+ flex-wrap:wrap;
+ gap:10px;
+ margin-top:25px;
+}
+
+.pill {
+ padding:9px 17px;
+ border-radius:30px;
+ border:1px solid #c8f36a80;
+ color:var(--green);
+ font-size:19px;
+ background:#c8f36a0d;
+}
+
+.steps {
+ display:grid;
+ grid-template-columns:repeat(4,1fr);
+ gap:15px;
+ margin-top:20px;
+}
+
+.step {
+ background:#10243be8;
+ border:1px solid #ffffff20;
+ border-top:3px solid var(--cyan);
+ border-radius:14px;
+ padding:20px;
+}
+
+.step-number {
+ color:var(--green);
+ font-size:38px;
+ font-weight:800;
+}
+
+.step p {font-size:21px}
+
+.quote {
+ border-left:5px solid var(--green);
+ padding:12px 0 12px 23px;
+ font-size:30px;
+ line-height:1.4;
+ margin-top:20px;
+}
+
+.footer {
+ position:absolute;
+ bottom:20px;
+ left:7vw;
+ right:7vw;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ z-index:10;
+ color:#d1d9e9;
+ font-size:17px;
+}
+
+.controls {
+ display:flex;
+ gap:10px;
+}
+
+button {
+ background:var(--green);
+ color:#071321;
+ border:0;
+ border-radius:30px;
+ padding:11px 22px;
+ font-size:18px;
+ font-weight:800;
+ cursor:pointer;
+ transition:.2s;
+ font-family:inherit;
+}
+
+button:hover {
+ transform:scale(1.06);
+ background:#ddff9a;
+}
+
+button:disabled {
+ opacity:.3;
+ cursor:default;
+ transform:none;
+}
+
+.progress {
+ position:absolute;
+ bottom:0;
+ left:0;
+ height:4px;
+ width:100%;
+ background:#ffffff20;
+ z-index:15;
+}
+
+.bar {
+ height:100%;
+ width:10%;
+ background:linear-gradient(90deg,var(--cyan),var(--green));
+ transition:width .4s;
+}
+
+.source {
+ font-size:19px;
+ line-height:1.5;
+ margin:9px 0;
+ overflow-wrap:anywhere;
+}
+
+.source a {
+ color:var(--cyan);
+ text-decoration:none;
+}
+
+.source a:hover {text-decoration:underline}
+
+.photo-caption {
+ position:absolute;
+ bottom:12px;
+ left:14px;
+ right:14px;
+ z-index:2;
+ font-size:14px;
+ color:white;
+ background:#061321d9;
+ padding:8px 12px;
+ border-radius:10px;
+}
+
+@media(max-width:850px) {
+ .slide {padding:35px 22px 90px}
+ .hero {grid-template-columns:1fr}
+ .hero-image {height:260px;min-height:220px}
+ .grid,.grid.three {grid-template-columns:1fr}
+ .steps {grid-template-columns:repeat(2,1fr)}
+ .lead {font-size:24px}
+ p,li {font-size:21px}
+ .footer {left:20px;right:20px}
+ h1 {font-size:45px}
+ h2 {font-size:36px}
+}
+
+@media(max-height:700px) {
+ .slide {padding-top:25px;padding-bottom:75px}
+ .hero-image {height:42vh;min-height:200px}
+ .card {padding:16px}
+ .card p {font-size:19px}
+ h2 {margin-bottom:18px}
+ .kicker {margin-bottom:12px}
+}
+</style>
+</head>
+
+<body>
+
+<main class="deck">
+
+<!-- SLIDE 1 -->
+<section class="slide active" style="--photo:url('https://commons.wikimedia.org/wiki/Special:FilePath/Humanitarian_Aid_Shipment_for_Ukraine%2C_2025.jpg')">
+
+<div class="hero reveal">
+
+<div>
+<div class="kicker">Громадянська освіта · Проєкт</div>
+
+<h1>
+ВОЛОНТЕРСТВО<br>
+<span class="accent">У СУЧАСНОМУ ЖИТТІ</span>
+</h1>
+
+<p class="lead">
+Як волонтери змінюють суспільство,
+допомагають людям та як знайти
+можливості долучитися до добрих справ.
+</p>
+
+<div class="pills">
+<span class="pill">Єдність</span>
+<span class="pill">Допомога</span>
+<span class="pill">Відповідальність</span>
+</div>
+
+<p style="margin-top:35px;font-size:20px;color:var(--muted)">
+Виконали:
+<br>
+<b style="color:white">
+Косташ Кірілл · Ткачук Влад · Твердушка Богдан
+</b>
+</p>
+</div>
+
+<div class="hero-image"
+style="background-image:url('https://commons.wikimedia.org/wiki/Special:FilePath/Humanitarian_Aid_Shipment_for_Ukraine%2C_2025.jpg')">
+<div class="photo-caption">
+Українські волонтери Nova Ukraine · гуманітарна допомога
+</div>
+</div>
+
+</div>
+</section>
+
+<!-- SLIDE 2 -->
+<section class="slide" style="--photo:url('https://commons.wikimedia.org/wiki/Special:FilePath/Ukrainian_volunteers%40Global_Medic2.jpg')">
+
+<div class="reveal">
+<div class="kicker">02 / Навігація</div>
+<h2>План презентації</h2>
+
+<div class="grid">
+
+<div class="card">
+<h3>01. Що таке волонтерство?</h3>
+<p>Поняття, принципи та основні особливості волонтерської діяльності.</p>
+</div>
+
+<div class="card">
+<h3>02. Значення для суспільства</h3>
+<p>Чому волонтери важливі для сучасної України та всього світу.</p>
+</div>
+
+<div class="card">
+<h3>03. Основні напрями</h3>
+<p>Соціальна, екологічна, освітня та гуманітарна допомога.</p>
+</div>
+
+<div class="card">
+<h3>04. Пошук можливостей</h3>
+<p>Де знайти організації, як перевірити їх та долучитися.</p>
+</div>
+
+<div class="card">
+<h3>05. Безпека волонтера</h3>
+<p>Як уникнути шахрайства та небезпечних пропозицій.</p>
+</div>
+
+<div class="card">
+<h3>06. Правові аспекти</h3>
+<p>Права, обов'язки та важливі юридичні поняття.</p>
+</div>
+
+</div>
+</div>
+</section>
+
+<!-- SLIDE 3 -->
+<section class="slide" style="--photo:url('https://commons.wikimedia.org/wiki/Special:FilePath/Ukrainian_volunteers%40Global_Medic3.jpg')">
+
+<div class="reveal">
+<div class="kicker">03 / Основи волонтерства</div>
+<h2>Що таке волонтерство?</h2>
+
+<p class="lead">
+Волонтерство — це добровільна, соціально спрямована
+та неприбуткова діяльність, під час якої люди
+безоплатно допомагають іншим.
+</p>
+
+<div class="grid three">
+
+<div class="card">
+<div class="icon">🤝</div>
+<h3>Добровільність</h3>
+<p>Людина самостійно вирішує долучитися до допомоги.</p>
+</div>
+
+<div class="card">
+<div class="icon">💛</div>
+<h3>Безоплатність</h3>
+<p>Головною метою є допомога, а не отримання прибутку.</p>
+</div>
+
+<div class="card">
+<div class="icon">🌍</div>
+<h3>Суспільна користь</h3>
+<p>Діяльність спрямована на покращення життя інших людей.</p>
+</div>
+
+</div>
+
+<p class="muted" style="font-size:19px;margin-top:18px">
+Визначення відповідно до Закону України «Про волонтерську діяльність».
+</p>
+</div>
+</section>
+
+<!-- SLIDE 4 -->
+<section class="slide" style="--photo:url('https://www.karpacki.strazgraniczna.pl/dokumenty/zalaczniki/17/17-280528.jpg')">
+
+<div class="reveal">
+<div class="kicker">04 / Вплив на суспільство</div>
+<h2>Чому волонтерство важливе сьогодні?</h2>
+
+<div class="hero">
+
+<div>
+
+<div class="card">
+<h3>Підтримка людей</h3>
+<p>Волонтери допомагають людям, які опинилися у складних життєвих обставинах.</p>
+</div>
+
+<div class="card" style="margin-top:15px">
+<h3>Сильніші громади</h3>
+<p>Спільні справи об'єднують мешканців, розвивають довіру та взаємну підтримку.</p>
+</div>
+
+<div class="card" style="margin-top:15px">
+<h3>Розвиток країни</h3>
+<p>Активні громадяни допомагають вирішувати проблеми та розвивати суспільство.</p>
+</div>
+
+</div>
+
+<div class="hero-image"
+style="background-image:url('https://www.karpacki.strazgraniczna.pl/dokumenty/zalaczniki/17/17-280528.jpg')">
+<div class="photo-caption">
+Польські волонтери та представники польської громади в Домі Польському, Запоріжжя
+</div>
+</div>
+
+</div>
+</div>
+</section>
+
+<!-- SLIDE 5 -->
+<section class="slide" style="--photo:url('https://commons.wikimedia.org/wiki/Special:FilePath/Ukrainian_volunteers%40Global_Medic1.jpg')">
+
+<div class="reveal">
+<div class="kicker">05 / Напрями діяльності</div>
+<h2>Основні напрями волонтерства</h2>
+
+<div class="grid">
+
+<div class="card">
+<div class="icon">📚</div>
+<h3>Освіта</h3>
+<p>Допомога дітям у навчанні, проведення освітніх заходів та мовних клубів.</p>
+</div>
+
+<div class="card">
+<div class="icon">🌱</div>
+<h3>Екологія</h3>
+<p>Прибирання територій, висаджування дерев, сортування відходів.</p>
+</div>
+
+<div class="card">
+<div class="icon">👵</div>
+<h3>Соціальна допомога</h3>
+<p>Підтримка літніх людей, людей з інвалідністю та малозабезпечених сімей.</p>
+</div>
+
+<div class="card">
+<div class="icon">📦</div>
+<h3>Гуманітарна допомога</h3>
+<p>Сортування, пакування та передача продуктів, одягу й необхідних речей.</p>
+</div>
+
+<div class="card">
+<div class="icon">🎭</div>
+<h3>Культура</h3>
+<p>Допомога в організації фестивалів, виставок та благодійних заходів.</p>
+</div>
+
+<div class="card">
+<div class="icon">🐾</div>
+<h3>Допомога тваринам</h3>
+<p>Підтримка притулків, збір корму та допомога у догляді за тваринами.</p>
+</div>
+
+</div>
+</div>
+</section>
+
+<!-- SLIDE 6 -->
+<section class="slide" style="--photo:url('https://commons.wikimedia.org/wiki/Special:FilePath/Humanitarian_Aid_Shipment_for_Ukraine%2C_2025.jpg')">
+
+<div class="reveal">
+<div class="kicker">06 / Пошук можливостей</div>
+<h2>Як знайти волонтерські можливості?</h2>
+
+<div class="steps">
+
+<div class="step">
+<div class="step-number">01</div>
+<h3>Обери напрям</h3>
+<p>Визнач, яка діяльність тобі цікава та скільки часу ти маєш.</p>
+</div>
+
+<div class="step">
+<div class="step-number">02</div>
+<h3>Знайди організацію</h3>
+<p>Переглянь спеціальні платформи, сайти та сторінки громад.</p>
+</div>
+
+<div class="step">
+<div class="step-number">03</div>
+<h3>Перевір інформацію</h3>
+<p>Дізнайся про організаторів, їхню репутацію та діяльність.</p>
+</div>
+
+<div class="step">
+<div class="step-number">04</div>
+<h3>Долучайся</h3>
+<p>Уточни завдання, умови, графік та правила безпеки.</p>
+</div>
+
+</div>
+
+<div class="card" style="margin-top:25px">
+<h3>Корисні платформи для пошуку</h3>
+
+<p>
+<b class="cyan">Українська Волонтерська Служба</b>
+<br>
+<a href="https://volunteer.country/" target="_blank" style="color:var(--cyan)">
+https://volunteer.country/
+</a>
+</p>
+
+<p>
+<b class="cyan">Волонтерська платформа</b>
+<br>
+<a href="https://platforma.volunteer.country/" target="_blank" style="color:var(--cyan)">
+https://platforma.volunteer.country/
+</a>
+</p>
+
+<p>
+<b class="cyan">Національна соціальна сервісна служба</b>
+<br>
+<a href="https://nssu.gov.ua/" target="_blank" style="color:var(--cyan)">
+https://nssu.gov.ua/
+</a>
+</p>
+</div>
+
+</div>
+</section>
+
+<!-- SLIDE 7 -->
+<section class="slide" style="--photo:url('https://commons.wikimedia.org/wiki/Special:FilePath/Ukrainian_volunteers%40Global_Medic2.jpg')">
+
+<div class="reveal">
+<div class="kicker">07 / Безпека</div>
+<h2>Як перевірити волонтерську організацію?</h2>
+
+<div class="grid">
+
+<div class="card">
+<h3 class="cyan">Що потрібно перевірити?</h3>
+<ul>
+<li>Назву та контакти організації.</li>
+<li>Офіційний сайт і соціальні мережі.</li>
+<li>Мету та напрям діяльності.</li>
+<li>Відгуки та результати попередніх проєктів.</li>
+<li>Правила безпеки та умови участі.</li>
+</ul>
+</div>
+
+<div class="card">
+<h3 class="accent">Чого не варто робити?</h3>
+<ul>
+<li>Передавати паролі від акаунтів.</li>
+<li>Переказувати кошти невідомим особам.</li>
+<li>Надсилати особисті документи без потреби.</li>
+<li>Погоджуватися на небезпечні завдання.</li>
+<li>Зустрічатися з незнайомцями без дорослих.</li>
+</ul>
+</div>
+
+</div>
+
+<p class="quote">
+Справжня допомога починається з довіри, перевірки та відповідальності.
+</p>
+
+</div>
+</section>
+
+<!-- SLIDE 8 -->
+<section class="slide" style="--photo:url('https://commons.wikimedia.org/wiki/Special:FilePath/Nova_Ukraine_Volunteer_Loading_Humanitarian_Aid_for_Ukraine.png')">
+
+<div class="reveal">
+<div class="kicker">08 / Практичні можливості</div>
+<h2>Як долучитися школяру?</h2>
+
+<div class="hero">
+
+<div>
+<p class="lead">
+Навіть школяр може бути корисним для своєї громади.
+Починати варто з невеликих та безпечних справ.
+</p>
+
+<ul>
+<li>Допомагати організовувати шкільні благодійні ярмарки.</li>
+<li>Брати участь у прибиранні парків разом із дорослими.</li>
+<li>Збирати книжки для бібліотек.</li>
+<li>Допомагати місцевим соціальним ініціативам.</li>
+<li>Поширювати перевірену інформацію про благодійні проєкти.</li>
+</ul>
+</div>
+
+<div class="hero-image"
+style="background-image:url('https://commons.wikimedia.org/wiki/Special:FilePath/Ukrainian_volunteers%40Global_Medic3.jpg')">
+<div class="photo-caption">
+Українські волонтери пакують санітарні набори
+</div>
+</div>
+
+</div>
+
+<div class="card" style="margin-top:15px">
+<p>
+<b class="accent">Важливо:</b>
+неповнолітнім варто долучатися до волонтерських ініціатив за погодженням із батьками або піклувальниками, з урахуванням вікових обмежень і правил безпеки.
+</p>
+</div>
+</div>
+</section>
+
+<!-- SLIDE 9 -->
+<section class="slide" style="--photo:url('https://commons.wikimedia.org/wiki/Special:FilePath/Humanitarian_Aid_Shipment_for_Ukraine%2C_2025.jpg')">
+
+<div class="reveal">
+<div class="kicker">09 / Юридичні поняття та висновок</div>
+<h2>Що потрібно знати?</h2>
+
+<div class="grid">
+
+<div class="card">
+<h3>Волонтер</h3>
+<p>Фізична особа, яка добровільно здійснює соціально спрямовану неприбуткову діяльність.</p>
+</div>
+
+<div class="card">
+<h3>Волонтерська допомога</h3>
+<p>Безоплатне виконання робіт і надання послуг для підтримки людей та суспільства.</p>
+</div>
+
+<div class="card">
+<h3>Волонтерська організація</h3>
+<p>Організація або установа, яка залучає людей до волонтерської діяльності.</p>
+</div>
+
+<div class="card">
+<h3>Договір про волонтерську діяльність</h3>
+<p>Письмова угода, яка визначає умови співпраці, права та обов'язки сторін у передбачених законом випадках.</p>
+</div>
+
+</div>
+
+<div class="quote">
+Волонтерство — це реальна можливість змінювати світ навколо себе. Навіть маленька допомога може мати велике значення.
+</div>
+
+<p style="margin-top:20px;color:var(--green);font-size:25px;font-weight:800">
+Не залишайся осторонь — допомагай відповідально!
+</p>
+
+</div>
+</section>
+
+<!-- SLIDE 10 -->
+<section class="slide" style="--photo:url('https://commons.wikimedia.org/wiki/Special:FilePath/Ukrainian_volunteers%40Global_Medic1.jpg')">
+
+<div class="reveal">
+<div class="kicker">10 / Джерела інформації</div>
+<h2>Використані джерела</h2>
+
+<div class="card">
+
+<p class="source">
+<b>1. Закон України «Про волонтерську діяльність»</b><br>
+<a href="https://zakon.rada.gov.ua/laws/show/3236-17#Text" target="_blank">
+https://zakon.rada.gov.ua/laws/show/3236-17#Text
+</a>
+</p>
+
+<p class="source">
+<b>2. Національна соціальна сервісна служба України</b><br>
+<a href="https://nssu.gov.ua/" target="_blank">
+https://nssu.gov.ua/
+</a>
+</p>
+
+<p class="source">
+<b>3. Міністерство соціальної політики України</b><br>
+<a href="https://www.msp.gov.ua/" target="_blank">
+https://www.msp.gov.ua/
+</a>
+</p>
+
+<p class="source">
+<b>4. Міністерство молоді та спорту України</b><br>
+<a href="https://mms.gov.ua/" target="_blank">
+https://mms.gov.ua/
+</a>
+</p>
+
+<p class="source">
+<b>5. Українська Волонтерська Служба</b><br>
+<a href="https://volunteer.country/" target="_blank">
+https://volunteer.country/
+</a>
+</p>
+
+<p class="source">
+<b>6. Волонтерська платформа</b><br>
+<a href="https://platforma.volunteer.country/" target="_blank">
+https://platforma.volunteer.country/
+</a>
+</p>
+
+<p class="source">
+<b>7. Wikimedia Commons — фотографії українських волонтерів</b><br>
+<a href="https://commons.wikimedia.org/wiki/Category:Volunteers_of_Ukraine" target="_blank">
+https://commons.wikimedia.org/wiki/Category:Volunteers_of_Ukraine
+</a>
+</p>
+
+<p class="source">
+<b>8. Карпатський прикордонний загін — допомога польській громаді в Запоріжжі</b><br>
+<a href="https://www.karpacki.strazgraniczna.pl/ko/aktualnosci/58875,KaOSG-wlaczyl-sie-w-pomoc-Polakom-mieszkajacym-w-Ukrainie.html" target="_blank">
+https://www.karpacki.strazgraniczna.pl/
+</a>
+</p>
+
+</div>
+
+<h2 class="accent" style="margin-top:25px;font-size:40px">
+Дякуємо за увагу!
+</h2>
+
+<p class="muted">
+Косташ Кірілл · Ткачук Влад · Твердушка Богдан
+</p>
+
+</div>
+</section>
+
+<!-- NAVIGATION -->
+
+<div class="footer">
+<span id="counter">01 / 10</span>
+
+<div class="controls">
+<button id="prev" disabled>← Назад</button>
+<button id="next">Далі →</button>
+</div>
+</div>
+
+<div class="progress">
+<div class="bar" id="bar"></div>
+</div>
+
+</main>
+
+<script>
+const slides = [...document.querySelectorAll('.slide')];
+
+let current = 0;
+
+const counter = document.getElementById('counter');
+const bar = document.getElementById('bar');
+const prev = document.getElementById('prev');
+const next = document.getElementById('next');
+
+function showSlide(number) {
+ current = Math.max(0,Math.min(slides.length-1,number));
+
+ slides.forEach((slide,index) => {
+  slide.classList.toggle('active',index === current);
+ });
+
+ counter.textContent =
+ String(current+1).padStart(2,'0') +
+ ' / ' +
+ String(slides.length).padStart(2,'0');
+
+ bar.style.width =
+ ((current+1)/slides.length*100) + '%';
+
+ prev.disabled = current === 0;
+ next.disabled = current === slides.length-1;
+}
+
+next.addEventListener('click',() => {
+ showSlide(current+1);
+});
+
+prev.addEventListener('click',() => {
+ showSlide(current-1);
+});
+
+document.addEventListener('keydown',event => {
+ if(event.key === 'ArrowRight' ||
+    event.key === 'PageDown' ||
+    event.key === ' ') {
+  event.preventDefault();
+  showSlide(current+1);
+ }
+
+ if(event.key === 'ArrowLeft' ||
+    event.key === 'PageUp') {
+  event.preventDefault();
+  showSlide(current-1);
+ }
+
+ if(event.key === 'Home') showSlide(0);
+ if(event.key === 'End') showSlide(slides.length-1);
+});
+
+let touchStart = 0;
+
+document.addEventListener('touchstart',event => {
+ touchStart = event.changedTouches[0].screenX;
+},{passive:true});
+
+document.addEventListener('touchend',event => {
+ const difference =
+ event.changedTouches[0].screenX-touchStart;
+
+ if(Math.abs(difference)>70) {
+  showSlide(current+(difference<0?1:-1));
+ }
+},{passive:true});
+
+showSlide(0);
+</script>
+
+</body>
+</html>
